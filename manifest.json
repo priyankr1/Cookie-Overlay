@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Cookie Overlay (MV3)",
+  "version": "1.0.1",
+  "description": "Injects an overlay to show URL info and, with runtime permission, view and live-update cookies for the current site.",
+  "action": {
+    "default_title": "Toggle Cookie Overlay"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "cookies"
+  ],
+  "host_permissions": [
+    "<all_urls>"            
+  ],
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "css": ["styles.css"],
+    "run_at": "document_idle"
+  }]
+}

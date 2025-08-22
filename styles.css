@@ -1,0 +1,2 @@
+/* styles.css: intentionally minimal; the overlay is styled via Shadow DOM */
+#cookie-overlay-root { all: initial; }
