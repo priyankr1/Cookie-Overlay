@@ -1,14 +1,13 @@
 // content.js
 (() => {
-  // Create a Shadow DOM overlay to avoid clashing with page styles.
   const host = document.createElement('div');
   host.id = 'cookie-overlay-root';
-  host.style.all = 'initial'; // reduce inherited styles
+  host.style.all = 'initial'; 
   host.style.position = 'fixed';
   host.style.top = '16px';
   host.style.right = '16px';
   host.style.zIndex = '2147483647';
-  host.style.display = 'none'; // hidden until toggled
+  host.style.display = 'none'; 
   host.attachShadow({ mode: 'open' });
   document.documentElement.appendChild(host);
 
@@ -39,7 +38,6 @@
     </div>
   `;
 
-  // Inject stylesheet into shadow root (scoped)
   const style = document.createElement('style');
   style.textContent = `
     .co-card { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell;
@@ -90,7 +88,7 @@
     revokeBtn.disabled = !permissionGranted;
     clearBtn.disabled = !permissionGranted;
     permBtn.textContent = permissionGranted ? 'Cookie Access Granted' : 'Grant Cookie Access';
-    permBtn.disabled = permissionGranted; // if granted, disable to prevent redundant requests
+    permBtn.disabled = permissionGranted; 
   }
 
   function renderCookies(cookies) {
@@ -196,7 +194,6 @@
       if (visible) {
         checkPermission();
       } else {
-        // optional: unsubscribe when hidden
         chrome.runtime.sendMessage({ type: "UNSUBSCRIBE_COOKIES_UPDATES" }, () => {});
       }
     } else if (msg?.type === "COOKIES_UPDATED") {
@@ -205,6 +202,5 @@
     }
   });
 
-  // Pre-check permission in case user already granted earlier
   checkPermission();
 })();
